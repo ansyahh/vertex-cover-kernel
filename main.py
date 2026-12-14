@@ -32,8 +32,10 @@ def cover_bipartite(adj, verts, side):
         return False
 
     size = 0
-    for u in verts:
-        if side[u] == 0 and augment(u, set()):
+    left = [u for u in verts if side[u] == 0]
+    left.sort(key=lambda u: adj[u].bit_count(), reverse=True)
+    for u in left:
+        if augment(u, set()):
             size += 1
     return size
 
